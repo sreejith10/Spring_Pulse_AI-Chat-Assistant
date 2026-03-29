@@ -1,0 +1,245 @@
+/* 1. GLOBAL RESET & BASE STYLES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Crucial for responsiveness */
+}
+
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Use dvh (dynamic viewport height) so mobile browsers don't hide the input under the keyboard */
+    height: 100dvh; 
+    width: 100vw;
+    margin: 0;
+    overflow: hidden; 
+}
+
+/* 2. MAIN CONTAINER */
+.chat-container {
+    width: 100%;
+    height: 100%;
+    background: white; 
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* 3. HEADER SECTION */
+header {
+    background: #2ecc71;
+    color: white;
+    padding: 20px;
+    text-align: center; 
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+    gap: 10px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.status-dot { 
+    width: 12px;
+    height: 12px; 
+    background: #27ae60; 
+    border-radius: 50%; 
+    border: 2px solid white; 
+}
+
+/* 4. CHAT AREA */
+#chat-box {
+    flex: 1;
+    /* Use a calc or min() to ensure padding stays consistent across screen sizes */
+    padding: 30px 15%; 
+    overflow-y: auto; 
+    display: flex; 
+    flex-direction: column;
+    gap: 15px; 
+    background: #fafafa;
+    scroll-behavior: smooth;
+}
+
+/* 5. MESSAGE BUBBLES */
+.message { 
+    padding: 12px 18px;
+    border-radius: 18px; 
+    max-width: 80%;
+    word-wrap: break-word;
+    /* Fix: Ensure code blocks inside bubbles don't overflow */
+    overflow-wrap: anywhere; 
+    font-size: 1rem; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    line-height: 1.5;
+}
+
+.user-message {
+    align-self: flex-end;
+    background: #2ecc71; 
+    color: white; 
+    border-bottom-right-radius: 2px;
+}
+
+.bot-message { 
+    align-self: flex-start;
+    background: white; 
+    color: #333;
+    border: 1px solid #e0e0e0;
+    border-bottom-left-radius: 2px; 
+}
+
+/* 6. INPUT SECTION */
+.input-area {
+    padding: 25px 15%; 
+    display: flex; 
+    gap: 15px; 
+    border-top: 1px solid #eee; 
+    background: white;
+    flex-shrink: 0;
+}
+
+input { 
+    flex: 1; 
+    padding: 15px 25px;
+    border: 1px solid #ddd;
+    border-radius: 30px;
+    outline: none; 
+    font-size: 1rem;
+    /* Fix: Prevent iOS/Android from zooming in on input focus */
+    min-width: 0; 
+    transition: border 0.3s;
+}
+
+input:focus {
+    border-color: #2ecc71;
+}
+
+button { 
+    padding: 0 30px;
+    background: #2ecc71; 
+    color: white; 
+    border: none; 
+    border-radius: 30px; 
+    cursor: pointer; 
+    font-weight: bold;
+    flex-shrink: 0; /* Prevents button from squishing on mobile */
+    transition: 0.3s; 
+}
+
+button:hover { 
+    background: #27ae60; 
+}
+
+/* 7. CODE & MARKDOWN STYLING */
+pre {
+    background: #2d2d2d;
+    padding: 15px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 10px 0;
+    /* Ensure code doesn't force the chat bubble too wide */
+    max-width: 100%;
+}
+
+code {
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.9rem;
+    color: #f8f8f2;
+}
+
+/* 8. RESPONSIVE MEDIA QUERIES */
+
+@media (max-width: 1024px) {
+    /* Step-down for medium screens/tablets */
+    #chat-box, .input-area {
+        padding-left: 10%;
+        padding-right: 10%;
+    }
+}
+
+@media (max-width: 768px) {
+    #chat-box {
+        padding: 20px 5%; 
+    }
+
+    .input-area {
+        padding: 15px 5%; 
+        gap: 10px;
+    }
+
+    header {
+        font-size: 1.2rem;
+        padding: 15px;
+    }
+
+    .message {
+        max-width: 90%;
+        font-size: 0.95rem;
+    }
+
+    button {
+        padding: 0 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .message {
+        max-width: 95%;
+    }
+    
+    input {
+        padding: 10px 15px;
+    }
+
+    /* Stack buttons or adjust heights for very small phones */
+    header h2 {
+        font-size: 1rem;
+    }
+}
+/* Styling for the Robot Icon */
+.chatbot-icon {
+    font-size: 1.8rem; /* Matches your header text size */
+    color: white;
+    margin-right: 10px; /* Space between icon and "Spring AI" */
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+/* Optional: Make the icon pulse slightly to look "alive" */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.chatbot-icon {
+    animation: pulse 3s infinite ease-in-out;
+}
+
+/* Typing Indicator Animation */
+.typing {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 15px;
+}
+
+.typing span {
+    width: 8px;
+    height: 8px;
+    background-color: #999;
+    border-radius: 50%;
+    display: inline-block;
+    animation: bounce 1.3s infinite ease-in-out;
+}
+
+.typing span:nth-child(2) { animation-delay: 0.2s; }
+.typing span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1.0); }
+}
